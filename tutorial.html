@@ -1,0 +1,1086 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Internal Beyond 新手教程</title>
+  <meta name="description" content="Internal Beyond 新手教程页，附真实截图，讲清楚房间、Sui、Sleep、Wardrobe、Story、Tarot、Tea 的具体操作。">
+  <link rel="preload" as="image" href="assets/tutorial-shots/welcome.png">
+  <link rel="preload" as="image" href="assets/tutorial-shots/room.png">
+  <style>
+    :root{
+      --bg:#edf2f8;
+      --bg2:#e2e9f3;
+      --paper:#f8fbff;
+      --paper-2:#f2f6fb;
+      --ink:#1f2a44;
+      --muted:#5d6780;
+      --faint:#8892a7;
+      --line:rgba(31,42,68,.12);
+      --line-strong:rgba(31,42,68,.18);
+      --accent:#476cc2;
+      --accent-2:#8e6e2b;
+      --accent-3:#2f7d83;
+      --shadow:0 18px 40px rgba(28,40,64,.12);
+      --radius:16px;
+      --radius-sm:12px;
+      --navW:290px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      color:var(--ink);
+      background:
+        radial-gradient(1200px 680px at 20% -10%, rgba(71,108,194,.12), transparent 60%),
+        radial-gradient(900px 500px at 88% 0%, rgba(47,125,131,.08), transparent 56%),
+        linear-gradient(180deg, var(--bg) 0%, var(--bg2) 100%);
+      font-family: "PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;
+      line-height:1.7;
+      letter-spacing:0;
+    }
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+    button,input,textarea,select{font:inherit}
+    kbd{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      min-width:2.1em;
+      padding:.14rem .48rem;
+      border:1px solid rgba(31,42,68,.18);
+      border-bottom-width:2px;
+      border-radius:8px;
+      background:linear-gradient(180deg,#fff,#eef3fb);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.85);
+      font-size:.9em;
+    }
+    .shell{
+      display:grid;
+      grid-template-columns:minmax(250px,var(--navW)) minmax(0,1fr);
+      gap:20px;
+      max-width:1540px;
+      margin:0 auto;
+      padding:18px 18px 28px;
+    }
+    .sidebar{
+      position:sticky;
+      top:18px;
+      align-self:start;
+      height:calc(100dvh - 36px);
+      min-height:0;
+      display:flex;
+      flex-direction:column;
+      gap:14px;
+    }
+    .nav-head,.panel,.section,.hero{
+      background:rgba(248,251,255,.82);
+      border:1px solid var(--line);
+      box-shadow:var(--shadow);
+      backdrop-filter:blur(12px);
+      -webkit-backdrop-filter:blur(12px);
+    }
+    .nav-head{
+      border-radius:var(--radius);
+      padding:16px 16px 14px;
+    }
+    .brand{
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:10px;
+    }
+    .brand h1{
+      margin:0;
+      font-family:Georgia,"Songti SC","Times New Roman",serif;
+      font-size:1.45rem;
+      line-height:1.15;
+      letter-spacing:0;
+    }
+    .brand p{
+      margin:6px 0 0;
+      color:var(--muted);
+      font-size:.92rem;
+    }
+    .current-box{
+      margin-top:12px;
+      padding:11px 12px;
+      border-radius:12px;
+      background:rgba(71,108,194,.08);
+      border:1px solid rgba(71,108,194,.16);
+      color:var(--ink);
+      font-size:.92rem;
+    }
+    .current-box strong{display:block;font-size:.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-bottom:2px}
+    .toc{
+      min-height:0;
+      overflow-y:auto;
+      padding-right:4px;
+      scrollbar-color:rgba(71,108,194,.45) rgba(31,42,68,.08);
+    }
+    .toc::-webkit-scrollbar{width:10px}
+    .toc::-webkit-scrollbar-thumb{
+      background:rgba(71,108,194,.38);
+      border:2px solid rgba(255,255,255,.35);
+      border-radius:999px;
+    }
+    .toc::-webkit-scrollbar-track{background:rgba(31,42,68,.05);border-radius:999px}
+    .toc-group{
+      margin:0 0 12px;
+      border:1px solid var(--line);
+      border-radius:14px;
+      background:rgba(255,255,255,.48);
+      overflow:hidden;
+    }
+    .toc-group > summary{
+      cursor:pointer;
+      list-style:none;
+      padding:12px 14px;
+      font-family:Georgia,"Songti SC",serif;
+      font-size:.97rem;
+      color:var(--ink);
+      border-bottom:1px solid rgba(31,42,68,.06);
+    }
+    .toc-group > summary::-webkit-details-marker{display:none}
+    .toc-group[open] > summary{
+      background:rgba(71,108,194,.06);
+    }
+    .toc-links{
+      padding:8px;
+      display:grid;
+      gap:6px;
+    }
+    .toc-links a{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      padding:9px 10px;
+      border-radius:10px;
+      color:var(--muted);
+      font-size:.92rem;
+    }
+    .toc-links a:hover{background:rgba(71,108,194,.08);color:var(--ink)}
+    .toc-links a[aria-current="true"]{
+      background:rgba(71,108,194,.14);
+      color:var(--ink);
+      font-weight:600;
+    }
+    .toc-tag{
+      color:var(--faint);
+      font-size:.76rem;
+      white-space:nowrap;
+    }
+    .main{
+      min-width:0;
+      display:flex;
+      flex-direction:column;
+      gap:18px;
+    }
+    .hero{
+      border-radius:22px;
+      padding:26px 26px 22px;
+      overflow:hidden;
+      position:relative;
+    }
+    .hero::after{
+      content:"";
+      position:absolute;
+      inset:auto -80px -90px auto;
+      width:240px;
+      height:240px;
+      border-radius:50%;
+      background:radial-gradient(circle, rgba(71,108,194,.11) 0%, rgba(71,108,194,0) 70%);
+      pointer-events:none;
+    }
+    .eyebrow{
+      margin:0 0 8px;
+      text-transform:uppercase;
+      letter-spacing:.12em;
+      color:var(--accent);
+      font-size:.75rem;
+      font-weight:700;
+    }
+    .hero h2{
+      margin:0;
+      font-family:Georgia,"Songti SC","Times New Roman",serif;
+      font-size:2.05rem;
+      line-height:1.18;
+      letter-spacing:0;
+    }
+    .hero p{
+      margin:12px 0 0;
+      color:var(--muted);
+      max-width:70ch;
+    }
+    .chips{
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+      margin-top:14px;
+    }
+    .chip{
+      padding:6px 10px;
+      border-radius:999px;
+      border:1px solid rgba(71,108,194,.18);
+      background:rgba(71,108,194,.08);
+      color:var(--ink);
+      font-size:.84rem;
+      white-space:nowrap;
+    }
+    .layout{
+      display:grid;
+      gap:18px;
+    }
+    .section{
+      border-radius:var(--radius);
+      padding:22px;
+    }
+    .section h3{
+      margin:0;
+      font-family:Georgia,"Songti SC","Times New Roman",serif;
+      font-size:1.38rem;
+      line-height:1.25;
+      letter-spacing:0;
+    }
+    .section-head{
+      display:flex;
+      flex-direction:column;
+      gap:6px;
+      margin-bottom:14px;
+    }
+    .subtle{
+      color:var(--muted);
+      font-size:.96rem;
+      margin:0;
+    }
+    .note,.warn,.mini{
+      border-radius:14px;
+      padding:13px 14px;
+      border:1px solid var(--line);
+      background:var(--paper-2);
+    }
+    .note{
+      background:rgba(71,108,194,.07);
+      border-color:rgba(71,108,194,.16);
+    }
+    .warn{
+      background:rgba(142,110,43,.08);
+      border-color:rgba(142,110,43,.18);
+    }
+    .mini{
+      background:rgba(47,125,131,.06);
+      border-color:rgba(47,125,131,.16);
+    }
+    .grid-2{
+      display:grid;
+      grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);
+      gap:16px;
+      align-items:start;
+    }
+    .grid-2.reverse .copy{order:2}
+    .grid-2.reverse .shot{order:1}
+    .copy p:first-child{margin-top:0}
+    .copy p{margin:0 0 12px}
+    .copy ul{margin:0;padding-left:1.1rem}
+    .copy li{margin:0 0 8px}
+    .meta-row{
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+      margin:14px 0 0;
+    }
+    .meta{
+      border-radius:999px;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.7);
+      padding:6px 10px;
+      font-size:.84rem;
+      color:var(--muted);
+    }
+    .table-wrap{
+      overflow-x:auto;
+      border:1px solid var(--line);
+      border-radius:14px;
+      background:rgba(255,255,255,.66);
+      -webkit-overflow-scrolling:touch;
+    }
+    table{
+      width:100%;
+      border-collapse:collapse;
+      min-width:760px;
+    }
+    th,td{
+      text-align:left;
+      padding:12px 14px;
+      vertical-align:top;
+      border-top:1px solid rgba(31,42,68,.08);
+    }
+    th{
+      border-top:none;
+      color:var(--muted);
+      font-size:.82rem;
+      text-transform:uppercase;
+      letter-spacing:.05em;
+    }
+    .shot{
+      margin:0;
+      border-radius:18px;
+      overflow:hidden;
+      border:1px solid rgba(31,42,68,.16);
+      background:#111827;
+      box-shadow:0 14px 28px rgba(13,22,41,.16);
+      cursor:zoom-in;
+    }
+    .shot img{
+      width:100%;
+      height:auto;
+      aspect-ratio:16/9;
+      object-fit:cover;
+      background:#0f172a;
+    }
+    .shot figcaption{
+      padding:12px 14px 14px;
+      background:linear-gradient(180deg, rgba(248,251,255,.98), rgba(240,245,251,.98));
+      border-top:1px solid rgba(31,42,68,.08);
+      color:var(--muted);
+      font-size:.9rem;
+    }
+    .shot figcaption strong{color:var(--ink)}
+    .gallery{
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:14px;
+    }
+    .stack{
+      display:grid;
+      gap:14px;
+    }
+    .steps{
+      display:grid;
+      gap:12px;
+    }
+    .step{
+      display:grid;
+      grid-template-columns:auto minmax(0,1fr);
+      gap:12px;
+      align-items:start;
+      padding:12px 0 0;
+      border-top:1px solid rgba(31,42,68,.08);
+    }
+    .step:first-child{border-top:none;padding-top:0}
+    .step-num{
+      width:34px;
+      height:34px;
+      border-radius:50%;
+      display:grid;
+      place-items:center;
+      font-weight:700;
+      font-size:.86rem;
+      background:rgba(71,108,194,.12);
+      color:var(--accent);
+      border:1px solid rgba(71,108,194,.18);
+      flex:none;
+    }
+    .step h4{
+      margin:0 0 4px;
+      font-size:1rem;
+      line-height:1.35;
+    }
+    .step p{margin:0;color:var(--muted)}
+    .split{
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:12px;
+    }
+    .foot{
+      color:var(--muted);
+      font-size:.9rem;
+      padding:6px 0 4px;
+    }
+    .inline-list{
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+      margin:0;
+      padding:0;
+      list-style:none;
+    }
+    .inline-list li{
+      padding:6px 10px;
+      border-radius:999px;
+      background:rgba(255,255,255,.62);
+      border:1px solid var(--line);
+      color:var(--muted);
+      font-size:.84rem;
+    }
+    .inline-list li strong{color:var(--ink)}
+    dialog{
+      border:none;
+      padding:0;
+      border-radius:18px;
+      box-shadow:0 30px 80px rgba(10,20,40,.34);
+      max-width:min(1100px,92vw);
+      background:transparent;
+    }
+    dialog::backdrop{background:rgba(16,22,36,.62);backdrop-filter:blur(6px)}
+    .modal{
+      background:rgba(247,250,255,.98);
+      border:1px solid rgba(255,255,255,.42);
+      border-radius:18px;
+      overflow:hidden;
+    }
+    .modal-head{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      padding:12px 14px;
+      border-bottom:1px solid rgba(31,42,68,.08);
+    }
+    .modal-head strong{font-size:.95rem}
+    .modal-head button{
+      border:none;
+      border-radius:999px;
+      padding:6px 11px;
+      background:rgba(71,108,194,.1);
+      color:var(--ink);
+      cursor:pointer;
+    }
+    .modal figure{
+      margin:0;
+      max-height:82vh;
+      overflow:auto;
+      background:#0d1628;
+    }
+    .modal img{width:100%;height:auto;display:block}
+    .modal figcaption{
+      padding:12px 14px 14px;
+      color:var(--muted);
+      background:rgba(247,250,255,.98);
+      border-top:1px solid rgba(31,42,68,.08);
+    }
+    .hidden{display:none}
+
+    @media (max-width:1120px){
+      .shell{grid-template-columns:1fr;padding:14px}
+      .sidebar{position:relative;height:auto}
+      .toc{overflow:visible;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+      .toc-group{margin:0}
+    }
+    @media (max-width:820px){
+      .hero{padding:20px}
+      .hero h2{font-size:1.72rem}
+      .grid-2,.split,.gallery{grid-template-columns:1fr}
+      .toc{grid-template-columns:1fr}
+      table{min-width:620px}
+    }
+    @media (max-width:620px){
+      .section{padding:18px}
+      .hero h2{font-size:1.48rem}
+      .brand h1{font-size:1.22rem}
+      .step{grid-template-columns:1fr}
+      .step-num{width:30px;height:30px}
+      table{min-width:520px}
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="nav-head">
+        <div class="brand">
+          <div>
+            <h1>Internal Beyond<br>新手教程</h1>
+            <p>点击驱动的离线房间，一页看懂怎么进、怎么点、怎么继续。</p>
+          </div>
+        </div>
+        <div class="current-box">
+          <strong>当前位置</strong>
+          <span id="current-section">概览</span>
+        </div>
+      </div>
+
+      <nav class="toc" aria-label="教程目录">
+        <details class="toc-group" open>
+          <summary>准备与入口</summary>
+          <div class="toc-links">
+            <a href="#start" data-jump>先做什么 <span class="toc-tag">welcome</span></a>
+            <a href="#controls" data-jump>怎么按 <span class="toc-tag">keys</span></a>
+          </div>
+        </details>
+        <details class="toc-group" open>
+          <summary>房间操作</summary>
+          <div class="toc-links">
+            <a href="#room" data-jump>Room 总览 <span class="toc-tag">menu</span></a>
+            <a href="#sui" data-jump>Sui 引导 <span class="toc-tag">dialogue</span></a>
+            <a href="#sleep" data-jump>Sleep <span class="toc-tag">2 steps</span></a>
+            <a href="#wardrobe" data-jump>Wardrobe <span class="toc-tag">choose</span></a>
+          </div>
+        </details>
+        <details class="toc-group" open>
+          <summary>AI 模块</summary>
+          <div class="toc-links">
+            <a href="#story" data-jump>Story <span class="toc-tag">API</span></a>
+            <a href="#tarot" data-jump>Tarot <span class="toc-tag">spread</span></a>
+            <a href="#tea" data-jump>Tea <span class="toc-tag">chat</span></a>
+          </div>
+        </details>
+        <details class="toc-group">
+          <summary>截图墙</summary>
+          <div class="toc-links">
+            <a href="#gallery" data-jump>真实截图 <span class="toc-tag">all</span></a>
+          </div>
+        </details>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <section class="hero" id="start" data-title="概览">
+        <p class="eyebrow">Internal Beyond / tutorial</p>
+        <h2>这是一份真正能照着点的入门页</h2>
+        <p>
+          这页只讲一件事：<strong>怎么操作、怎么交互、具体按什么按钮</strong>。
+          这不是 WASD 游戏。房间里的大多数动作都靠点击，真正需要键盘的只有 Tea 聊天输入框里的 <kbd>Enter</kbd>。
+        </p>
+        <div class="chips">
+          <span class="chip">鼠标为主</span>
+          <span class="chip">Enter 只在 Tea 聊天框发送</span>
+          <span class="chip">Story / Tarot / Tea 需要至少 1 条 API 配置</span>
+          <span class="chip">Room / Sui / Sleep / Wardrobe 可先看布局</span>
+        </div>
+      </section>
+
+      <section class="section layout" id="controls" data-title="按键与前置">
+        <div class="section-head">
+          <p class="eyebrow">0 / 先看这个</p>
+          <h3>先记住这张操作表</h3>
+          <p class="subtle">源码里能确认的交互就这些。其他步骤都靠鼠标点，不需要方向键。</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>动作</th>
+                <th>你要点 / 按什么</th>
+                <th>结果</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>进入房间</td>
+                <td>主页点 <kbd>跳过，直接探索</kbd>，或者进到 <kbd>Room</kbd></td>
+                <td>进入右侧菜单那张房间大图。</td>
+              </tr>
+              <tr>
+                <td>Sui / Sleep / Wardrobe / Story / Tarot / Tea / Reset</td>
+                <td>点右侧菜单里的同名按钮</td>
+                <td>打开对应模块或对话层。</td>
+              </tr>
+              <tr>
+                <td>对话推进</td>
+                <td><kbd>Back</kbd> / <kbd>Next</kbd></td>
+                <td>返回、跳过、进入下一步。</td>
+              </tr>
+              <tr>
+                <td>Tea 聊天发送</td>
+                <td>在输入框里打字后按 <kbd>Enter</kbd>，或点 <kbd>Send</kbd></td>
+                <td>发送一条茶歇聊天消息。</td>
+              </tr>
+              <tr>
+                <td>Story / Tarot / Tea 的 AI 部分</td>
+                <td>先去 <kbd>API</kbd> 页至少加 1 条配置</td>
+                <td>后面的流程才会真的继续。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="note">
+          <strong>前置条件：</strong>如果你只是想先看房间和界面，不用配 API。
+          但只要你要进入 Story、Tarot、Tea 的完整流程，<strong>API 配置不能为空</strong>。
+        </div>
+      </section>
+
+      <section class="section" id="room" data-title="Room 总览">
+        <div class="section-head">
+          <p class="eyebrow">1 / Room</p>
+          <h3>房间里的 7 个入口</h3>
+          <p class="subtle">右侧菜单和房间里的入口本质上是同一套功能。先认按钮，再认流程。</p>
+        </div>
+        <div class="grid-2">
+          <div class="copy">
+            <p>
+              进入 <strong>Room</strong> 后，你会看到右侧菜单里的六个常用入口：
+              <kbd>Sui</kbd>、<kbd>Tea</kbd>、<kbd>Story</kbd>、<kbd>Tarot</kbd>、<kbd>Wardrobe</kbd>、<kbd>Sleep</kbd>，
+              以及一个 <kbd>Reset</kbd>。
+            </p>
+            <p>
+              点任意一个都行。这个页面不是走路游戏，不需要拉拽角色，也不需要方向键。
+              你只要把它当成一个点击驱动的房间控制台。
+            </p>
+            <div class="meta-row">
+              <span class="meta">点击驱动</span>
+              <span class="meta">右侧菜单 = 房间入口</span>
+              <span class="meta">Reset 可用来回收卡住的状态</span>
+            </div>
+            <div class="warn" style="margin-top:14px">
+              <strong>如果你只想看界面：</strong>先点 <kbd>Room</kbd> 和 <kbd>Sui</kbd>。
+              <kbd>Story</kbd>、<kbd>Tarot</kbd>、<kbd>Tea</kbd> 可以晚点再碰，因为它们更依赖 API。
+            </div>
+          </div>
+          <figure class="shot" data-shot>
+            <img src="assets/tutorial-shots/room.png" alt="Room 总览截图" loading="eager" decoding="async">
+            <figcaption>
+              <strong>真实截图：</strong>房间总览。右侧菜单就是主入口，左边的大场景是房间本体。
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="section" id="sui" data-title="Sui 引导">
+        <div class="section-head">
+          <p class="eyebrow">2 / Sui</p>
+          <h3>Sui 是你的第一位讲解员</h3>
+          <p class="subtle">先看提示，再决定要不要重走引导。这里是最适合新手先看的入口。</p>
+        </div>
+        <div class="grid-2 reverse">
+          <figure class="shot" data-shot>
+            <img src="assets/tutorial-shots/sui-dialogue.png" alt="Sui 对话截图" loading="eager" decoding="async">
+            <figcaption>
+              <strong>真实截图：</strong>Sui 对话层。你会看到 <kbd>Back</kbd>、<kbd>Next</kbd>，
+              以及“带我再走一次游戏引导吧。”这个重看引导的入口。
+            </figcaption>
+          </figure>
+          <div class="copy">
+            <p>
+              点 <kbd>Sui</kbd> 后，先会出现一段说明对话。它的作用是把你带进这个房间的玩法。
+            </p>
+            <div class="steps">
+              <div class="step">
+                <div class="step-num">1</div>
+                <div>
+                  <h4>先看开场句</h4>
+                  <p>对话里会告诉你房间是什么、能做什么。</p>
+                </div>
+              </div>
+              <div class="step">
+                <div class="step-num">2</div>
+                <div>
+                  <h4>点 Next 往下走</h4>
+                  <p>Next 是继续，Back 是返回或退出当前层。</p>
+                </div>
+              </div>
+              <div class="step">
+                <div class="step-num">3</div>
+                <div>
+                  <h4>要重看引导就点那句“带我再走一次游戏引导吧。”</h4>
+                  <p>这是给已经在房间里、但还想重新看教程的人准备的。</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="sleep" data-title="Sleep">
+        <div class="section-head">
+          <p class="eyebrow">3 / Sleep</p>
+          <h3>Sleep 是两步确认</h3>
+          <p class="subtle">第一次 Next 只是确认你想不想睡，第二次 Next 才真的睡下去。</p>
+        </div>
+        <div class="grid-2">
+          <div class="copy">
+            <p>
+              点 <kbd>Sleep</kbd> 后，Sui 会先问你一句“现在我该睡觉了吗？”。
+              这不是结束，还是第一层确认。
+            </p>
+            <div class="steps">
+              <div class="step">
+                <div class="step-num">1</div>
+                <div>
+                  <h4>第 1 次 Next</h4>
+                  <p>进入确认层，先告诉你要不要真的睡。</p>
+                </div>
+              </div>
+              <div class="step">
+                <div class="step-num">2</div>
+                <div>
+                  <h4>第 2 次 Next</h4>
+                  <p>这一步才真正进入睡眠状态。</p>
+                </div>
+              </div>
+              <div class="step">
+                <div class="step-num">3</div>
+                <div>
+                  <h4>如果后悔了就点 Back</h4>
+                  <p>可以取消，不会直接把状态锁死。</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <figure class="shot" data-shot>
+            <img src="assets/tutorial-shots/sleep.png" alt="Sleep 确认截图" loading="eager" decoding="async">
+            <figcaption>
+              <strong>真实截图：</strong>Sleep 第一层确认框。这里的关键是 <kbd>Next</kbd> 不是一次，而是两次。
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="section" id="wardrobe" data-title="Wardrobe">
+        <div class="section-head">
+          <p class="eyebrow">4 / Wardrobe</p>
+          <h3>换装先看选项，再点衣服</h3>
+          <p class="subtle">它也会先走一段 Sui 提示，然后才出现真正的衣柜面板。</p>
+        </div>
+        <div class="grid-2 reverse">
+          <figure class="shot" data-shot>
+            <img src="assets/tutorial-shots/wardrobe.png" alt="Wardrobe 面板截图" loading="eager" decoding="async">
+            <figcaption>
+              <strong>真实截图：</strong>衣柜面板。这里能选 <kbd>Gothic Dress</kbd>、<kbd>Casual</kbd>、<kbd>Salome</kbd>、<kbd>JK</kbd>、<kbd>Wedding</kbd>。
+            </figcaption>
+          </figure>
+          <div class="copy">
+            <p>
+              Wardrobe 的逻辑很直接：先看提示，再在面板里点你想要的衣服。
+            </p>
+            <div class="steps">
+              <div class="step">
+                <div class="step-num">1</div>
+                <div>
+                  <h4>先 Next 到面板</h4>
+                  <p>不要以为按钮点下去就结束了，先过提示层。</p>
+                </div>
+              </div>
+              <div class="step">
+                <div class="step-num">2</div>
+                <div>
+                  <h4>点衣服名</h4>
+                  <p>面板里的每一项都是可点的换装项。</p>
+                </div>
+              </div>
+              <div class="step">
+                <div class="step-num">3</div>
+                <div>
+                  <h4>点 Close 关掉面板</h4>
+                  <p>换完后直接关掉就行，衣服会实时生效。</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="story" data-title="Story">
+        <div class="section-head">
+          <p class="eyebrow">5 / Story</p>
+          <h3>Story 先选故事，再谈开局</h3>
+          <p class="subtle">这个模块最像真正的文字冒险，但它要先经过 Sui 的过渡提示。</p>
+        </div>
+        <div class="grid-2">
+          <div class="copy">
+            <p>
+              点 <kbd>Story</kbd> 后，先别急着找开局面板。
+              它会先弹一层 Sui 的说明，Next 一次以后，才到真正的开局选项。
+            </p>
+            <div class="steps">
+              <div class="step">
+                <div class="step-num">1</div>
+                <div>
+                  <h4>先点 Story，再按 Next</h4>
+                  <p>你会看到“开始游戏 / 用Blog里自己写的自定义剧本开启剧情 / 为我介绍一下Story的玩法。”</p>
+                </div>
+              </div>
+              <div class="step">
+                <div class="step-num">2</div>
+                <div>
+                  <h4>选“开始游戏”</h4>
+                  <p>接下来才会进入 AI / Genre / Horror Elements 这类开局配置。</p>
+                </div>
+              </div>
+              <div class="step">
+                <div class="step-num">3</div>
+                <div>
+                  <h4>没有 API 就先别往下走</h4>
+                  <p>Story 的生成内容依赖 API 配置，空着只会卡在前置层。</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <figure class="shot" data-shot>
+            <img src="assets/tutorial-shots/story-choice.png" alt="Story 选择截图" loading="eager" decoding="async">
+            <figcaption>
+              <strong>真实截图：</strong>Story 的第一道选择层。先 Next，再选“开始游戏”，再往下配故事参数。
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="section" id="tarot" data-title="Tarot">
+        <div class="section-head">
+          <p class="eyebrow">6 / Tarot</p>
+          <h3>Tarot 先选牌阵，再选解读者</h3>
+          <p class="subtle">这张图能直接看到牌阵按钮、指引牌开关和 AI 选择。</p>
+        </div>
+        <div class="grid-2 reverse">
+          <figure class="shot" data-shot>
+            <img src="assets/tutorial-shots/tarot-reading.png" alt="Tarot 解读界面截图" loading="eager" decoding="async">
+            <figcaption>
+              <strong>真实截图：</strong>Tarot 真实解读界面。你能看到 <kbd>无牌阵</kbd>、<kbd>单牌</kbd>、<kbd>时间之流</kbd>、<kbd>十字</kbd>、<kbd>命运之星</kbd> 和 <kbd>＋指引牌</kbd>。
+            </figcaption>
+          </figure>
+          <div class="copy">
+            <p>
+              Tarot 的操作顺序是固定的：先选牌阵，再决定要不要加指引牌，然后选陪你占卜的 TA。
+              牌抽完以后，才会出现真正的读牌动作。
+            </p>
+            <div class="steps">
+              <div class="step">
+                <div class="step-num">1</div>
+                <div>
+                  <h4>切换牌阵</h4>
+                  <p>五个按钮分别对应不同的牌数和解释方式。</p>
+                </div>
+              </div>
+              <div class="step">
+                <div class="step-num">2</div>
+                <div>
+                  <h4>可选“＋指引牌”</h4>
+                  <p>多抽一张辅助牌，适合你想要额外提示的时候。</p>
+                </div>
+              </div>
+              <div class="step">
+                <div class="step-num">3</div>
+                <div>
+                  <h4>先选 TA，再抽牌</h4>
+                  <p>选好 `Demo AI` 这样的陪伴者后，再点击牌面；卡槽填满后才会出现 <kbd>Invite AI</kbd>。</p>
+                </div>
+              </div>
+              <div class="step">
+                <div class="step-num">4</div>
+                <div>
+                  <h4>解读后常用按钮</h4>
+                  <p><kbd>Reshuffle</kbd> 重新来，<kbd>Save</kbd> 存档，<kbd>Exit</kbd> 离开。</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="tea" data-title="Tea">
+        <div class="section-head">
+          <p class="eyebrow">7 / Tea</p>
+          <h3>Tea 是“先搭配，再聊天”</h3>
+          <p class="subtle">这里最关键的是：选饮品、选甜点、点 Start、选 TA、等聊天框出来。</p>
+        </div>
+        <div class="stack">
+          <div class="grid-2">
+            <figure class="shot" data-shot>
+              <img src="assets/tutorial-shots/tea-setup.png" alt="Tea 搭配截图" loading="eager" decoding="async">
+              <figcaption>
+                <strong>真实截图：</strong>Tea 首屏。先从饮品和甜点图标里各点一个，再点 <kbd>Start</kbd>。
+              </figcaption>
+            </figure>
+            <div class="copy">
+              <p>
+                Tea 的结构比其他模块更细：它先让你配一杯饮品和一块甜点，
+                再让你选陪聊的 TA，最后才进入聊天页。
+              </p>
+              <div class="steps">
+                <div class="step">
+                  <div class="step-num">1</div>
+                  <div>
+                    <h4>点一杯饮品 + 一份甜点</h4>
+                    <p>图标就在盘子和架子上，选完后 <kbd>Start</kbd> 会解除灰掉状态。</p>
+                  </div>
+                </div>
+                <div class="step">
+                  <div class="step-num">2</div>
+                  <div>
+                    <h4>点 Start，再选 Demo AI 之类的 TA</h4>
+                    <p>这是进入聊天前的最后一层确认。</p>
+                  </div>
+                </div>
+                <div class="step">
+                  <div class="step-num">3</div>
+                  <div>
+                    <h4>聊天时按 Enter 发送</h4>
+                    <p>Tea 的输入框是单行的；你输入文字以后直接按 <kbd>Enter</kbd> 就能发。</p>
+                  </div>
+                </div>
+                <div class="step">
+                  <div class="step-num">4</div>
+                  <div>
+                    <h4>退出 / 存档 / 继续聊天</h4>
+                    <p><kbd>Bye</kbd>、<kbd>Save</kbd>、右上角关闭按钮都能用来收尾。</p>
+                  </div>
+                </div>
+              </div>
+              <div class="warn" style="margin-top:12px">
+                <strong>提示：</strong>我这里放的 Demo AI 是演示配置。
+                真正要稳定聊天，还是换成你自己的 API。
+              </div>
+            </div>
+          </div>
+          <div class="grid-2 reverse">
+            <figure class="shot" data-shot>
+              <img src="assets/tutorial-shots/tea-chat.png" alt="Tea 聊天截图" loading="eager" decoding="async">
+              <figcaption>
+                <strong>真实截图：</strong>Tea 聊天层。输入框和 <kbd>Send</kbd> 已经出来了，按 <kbd>Enter</kbd> 也能发送。
+              </figcaption>
+            </figure>
+            <div class="copy">
+              <p>
+                聊天层出现后，左边是房间，右边是茶歇面板。
+                你看到的输入框就是实际聊天位置，不是装饰。
+              </p>
+              <p>
+                如果你看到报错提示，先别慌：那通常只是演示 API 不可用。
+                对教程来说，关键是知道 <strong>输入框在哪里、Send 在哪、Enter 怎么发</strong>。
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="gallery" data-title="真实截图">
+        <div class="section-head">
+          <p class="eyebrow">8 / Screenshot wall</p>
+          <h3>真实截图墙</h3>
+          <p class="subtle">下面这些图都来自本地实机界面。点图可以放大看细节。</p>
+        </div>
+        <div class="gallery">
+          <figure class="shot" data-shot>
+            <img src="assets/tutorial-shots/welcome.png" alt="Welcome 页面截图" loading="eager" decoding="async">
+            <figcaption><strong>Welcome：</strong>刚打开时的入口页。</figcaption>
+          </figure>
+          <figure class="shot" data-shot>
+            <img src="assets/tutorial-shots/room.png" alt="Room 页面截图" loading="eager" decoding="async">
+            <figcaption><strong>Room：</strong>最重要的房间总览。</figcaption>
+          </figure>
+          <figure class="shot" data-shot>
+            <img src="assets/tutorial-shots/sui-dialogue.png" alt="Sui 对话截图" loading="eager" decoding="async">
+            <figcaption><strong>Sui：</strong>对话和重走引导入口。</figcaption>
+          </figure>
+          <figure class="shot" data-shot>
+            <img src="assets/tutorial-shots/sleep.png" alt="Sleep 对话截图" loading="eager" decoding="async">
+            <figcaption><strong>Sleep：</strong>两步确认。</figcaption>
+          </figure>
+          <figure class="shot" data-shot>
+            <img src="assets/tutorial-shots/wardrobe.png" alt="Wardrobe 面板截图" loading="eager" decoding="async">
+            <figcaption><strong>Wardrobe：</strong>换装面板。</figcaption>
+          </figure>
+          <figure class="shot" data-shot>
+            <img src="assets/tutorial-shots/story-choice.png" alt="Story 选择截图" loading="eager" decoding="async">
+            <figcaption><strong>Story：</strong>开局选择层。</figcaption>
+          </figure>
+          <figure class="shot" data-shot>
+            <img src="assets/tutorial-shots/tarot-reading.png" alt="Tarot 解读截图" loading="eager" decoding="async">
+            <figcaption><strong>Tarot：</strong>解读面板。</figcaption>
+          </figure>
+          <figure class="shot" data-shot>
+            <img src="assets/tutorial-shots/tea-setup.png" alt="Tea 搭配截图" loading="eager" decoding="async">
+            <figcaption><strong>Tea 入口：</strong>先搭配饮品和甜点。</figcaption>
+          </figure>
+          <figure class="shot" data-shot>
+            <img src="assets/tutorial-shots/tea-chat.png" alt="Tea 聊天截图" loading="eager" decoding="async">
+            <figcaption><strong>Tea 聊天：</strong>输入框和 Send 已经就位。</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="section" data-title="收尾">
+        <div class="section-head">
+          <p class="eyebrow">9 / 收尾</p>
+          <h3>如果你只想记住三件事</h3>
+        </div>
+        <ul class="inline-list">
+          <li><strong>1.</strong> 这不是 WASD 游戏，主要靠点。</li>
+          <li><strong>2.</strong> Tea 才会用到键盘，按 <kbd>Enter</kbd> 发送。</li>
+          <li><strong>3.</strong> Story / Tarot / Tea 想玩完整功能，先配 API。</li>
+        </ul>
+        <p class="foot">本页引用的截图都是本地真实截图，路径都在同一目录下的 <code>assets/tutorial-shots/</code>。</p>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="shot-dialog" aria-label="截图放大预览">
+    <div class="modal">
+      <div class="modal-head">
+        <strong id="shot-title">截图预览</strong>
+        <button type="button" id="shot-close">关闭</button>
+      </div>
+      <figure>
+        <img id="shot-image" alt="">
+        <figcaption id="shot-caption"></figcaption>
+      </figure>
+    </div>
+  </dialog>
+
+  <script>
+    const currentSection = document.getElementById('current-section');
+    const tocLinks = Array.from(document.querySelectorAll('[data-jump]'));
+    const sections = Array.from(document.querySelectorAll('main section[data-title]'));
+
+    function setActive(id){
+      const activeSection = sections.find(section => section.id === id);
+      currentSection.textContent = activeSection ? activeSection.dataset.title : id;
+      tocLinks.forEach(link => {
+        const active = link.getAttribute('href') === '#' + id;
+        if(active){
+          link.setAttribute('aria-current','true');
+        }else{
+          link.removeAttribute('aria-current');
+        }
+      });
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      const visible = entries
+        .filter(entry => entry.isIntersecting)
+        .sort((a,b) => b.intersectionRatio - a.intersectionRatio)[0];
+      if(visible) setActive(visible.target.id);
+    }, {
+      root: null,
+      rootMargin: '-18% 0px -60% 0px',
+      threshold: [0.12, 0.25, 0.5, 0.75]
+    });
+    sections.forEach(section => observer.observe(section));
+    setActive('start');
+
+    const dialog = document.getElementById('shot-dialog');
+    const dialogImg = document.getElementById('shot-image');
+    const dialogCaption = document.getElementById('shot-caption');
+    const dialogTitle = document.getElementById('shot-title');
+
+    document.querySelectorAll('[data-shot]').forEach((figure) => {
+      const img = figure.querySelector('img');
+      const caption = figure.querySelector('figcaption')?.innerText || '';
+      figure.addEventListener('click', () => {
+        dialogTitle.textContent = img.alt || '截图预览';
+        dialogImg.src = img.src;
+        dialogImg.alt = img.alt || '';
+        dialogCaption.textContent = caption;
+        if(typeof dialog.showModal === 'function'){
+          dialog.showModal();
+        }
+      });
+      figure.tabIndex = 0;
+      figure.addEventListener('keydown', (event) => {
+        if(event.key === 'Enter' || event.key === ' '){
+          event.preventDefault();
+          figure.click();
+        }
+      });
+    });
+
+    document.getElementById('shot-close').addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', (event) => {
+      const rect = dialog.querySelector('.modal').getBoundingClientRect();
+      const inside = event.clientX >= rect.left && event.clientX <= rect.right && event.clientY >= rect.top && event.clientY <= rect.bottom;
+      if(!inside) dialog.close();
+    });
+  </script>
+</body>
+</html>
